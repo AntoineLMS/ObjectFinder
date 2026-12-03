@@ -19,6 +19,20 @@ The parser keeps the current path as a list of steps:
 - a step at the same level or a shallower one first cuts the path back to that depth, then is appended;
 - an item gets a copy of the current path.
 
+**Architecture**
+The code is split into small, single-purpose parts:
+
+| Folder / file | Role |
+|---|---|
+| `Model/Item.cs` | An item: its name and its path |
+| `Services/IDataSource.cs` | Interface for where items come from |
+| `Services/FileDataService.cs` | Reads the text file |
+| `Services/FileDataParser.cs` | Turns the lines into `Item`s |
+| `View/IUserInterface.cs` | Interface for user interaction |
+| `View/ConsoleAppUserInterface.cs` | Console version of the interface |
+| `App.cs` | Application logic: menu loop and input checks |
+| `Program.cs` | Entry point: finds the file, wires the dependencies, handles errors |
+
 
 ## Build and run
 
